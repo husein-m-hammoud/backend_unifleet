@@ -12,6 +12,15 @@
 > intact, so a future partner is a config-only add (new `providers` key + `SAFEE_<NAME>_*`).
 > Historical "Done" entries below still mention saudiX as history — accurate for when written.
 
+> **⚠️ PROVIDER STATE as of 2026-11-29 — BOTH Alrakeen and DSCO are enabled.**
+> DSCO was re-onboarded 2026-10-24; Alrakeen was paused 2026-10-29 and **resumed
+> 2026-11-29** (client is working with them again). Both blocks are live in
+> `config/services.php` → `safee.providers`, so a no-arg `safee:poll` loops both.
+> **Alrakeen needs `SAFEE_ALRAKEEN_CLIENT_SECRET` / `_USERNAME` / `_PASSWORD` present
+> in the server `.env`** — without them the token exchange fails and `safee:health`
+> reports the provider failing. Expect the vehicle count to rise once it polls:
+> the dashboard showed 228 on DSCO alone. The paragraph below is July-2026 history.
+
 > **⚠️ Provider migration (July 2026):** DSCO has been **retired**. The platform now
 > pulls from the **Safee Tracking REST Service** (the same platform DSCO ran on) via a
 > **provider-agnostic layer**. The live provider is **Alrakeen** (`https://tk.alrakeen.sa`).

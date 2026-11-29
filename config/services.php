@@ -72,19 +72,20 @@ return [
             'weight' => env('SAFEE_POLL_WEIGHT', false),
         ],
         'providers' => [
-            // Alrakeen — PAUSED 2026-10-29 (no longer working with them for now).
-            // Credentials stay in .env; uncomment this block to resume polling.
-            // Anything that enumerates providers (poller, safee:health, doctor,
-            // diagnostics) picks it back up automatically.
-            // 'alrakeen' => [
-            //     'label'         => 'Alrakeen',
-            //     'server_uri'    => env('SAFEE_ALRAKEEN_SERVER_URI', 'https://tk.alrakeen.sa'),
-            //     'realm'         => env('SAFEE_ALRAKEEN_REALM', 'alrakeen'),
-            //     'client_id'     => env('SAFEE_ALRAKEEN_CLIENT_ID', 'api'),
-            //     'client_secret' => env('SAFEE_ALRAKEEN_CLIENT_SECRET'),
-            //     'username'      => env('SAFEE_ALRAKEEN_USERNAME'),
-            //     'password'      => env('SAFEE_ALRAKEEN_PASSWORD'),
-            // ],
+            // Alrakeen — paused 2026-10-29, RESUMED 2026-11-29 (client is working
+            // with them again; their vehicles are due in the next release).
+            // Requires SAFEE_ALRAKEEN_* in the server .env — with no client_secret
+            // / username / password the token exchange fails and safee:health
+            // reports the provider as failing.
+            'alrakeen' => [
+                'label'         => 'Alrakeen',
+                'server_uri'    => env('SAFEE_ALRAKEEN_SERVER_URI', 'https://tk.alrakeen.sa'),
+                'realm'         => env('SAFEE_ALRAKEEN_REALM', 'alrakeen'),
+                'client_id'     => env('SAFEE_ALRAKEEN_CLIENT_ID', 'api'),
+                'client_secret' => env('SAFEE_ALRAKEEN_CLIENT_SECRET'),
+                'username'      => env('SAFEE_ALRAKEEN_USERNAME'),
+                'password'      => env('SAFEE_ALRAKEEN_PASSWORD'),
+            ],
 
             // DSCO (Dimensions Systems) — the platform this project was first
             // built against. Retired 2026-07 in favour of Alrakeen, re-onboarded
