@@ -40,10 +40,16 @@ class DashboardController extends Controller
         $live        = $latestPositions->filter(fn ($p) => $p->time && $p->time->gt($staleBefore));
 
         $noSignalCount = $latestPositions->count() - $live->count();
-        $movingCount   = $live->where('speed', '>', 0)->count();
-        $idlingCount   = $live->where('ignition_status', 'IgnitionOn')
-                            ->where('speed', 0)->count();
-        $offCount      = $live->where('ignition_status', 'IgnitionOff')->count();
+
+        // Speed alone cannot tell Moving from Towing: a towed vehicle carries
+        // speed with the engine off. Classify on ignition first, exactly as
+        // movementStateOf() does in the frontend (src/lib/api.ts) - the two must
+        // agree or the dashboard tiles will contradict the map.
+        $states        = $live->map(fn ($p) => self::movementState((float) $p->speed, $p->ignition_status));
+        $movingCount   = $states->filter(fn ($st) => $st === 'moving')->count();
+        $towingCount   = $states->filter(fn ($st) => $st === 'towing')->count();
+        $idlingCount   = $states->filter(fn ($st) => $st === 'idle')->count();
+        $parkedCount   = $states->filter(fn ($st) => $st === 'parked')->count();
 
         // Today's trips
         $todayTrips = Trip::whereIn('vehicle_id', $vehicleIds)
@@ -69,8 +75,12 @@ class DashboardController extends Controller
                 'active'   => $activeVehicles,
                 'disabled' => $disabledVehicles,
                 'moving'    => $movingCount,
+                'towing'    => $towingCount,
                 'idling'    => $idlingCount,
-                'off'       => $offCount,
+                'parked'    => $parkedCount,
+                // Deprecated alias for 'parked', kept so a cached frontend
+                // build served mid-deploy does not read a missing key.
+                'off'       => $parkedCount,
                 'no_signal' => $noSignalCount,
             ],
             'today' => [
@@ -82,5 +92,29 @@ class DashboardController extends Controller
             ],
             'last_updated' => now(),
         ]);
+    }
+
+    /**
+     * Speed + ignition -> live movement state. Safee reports ignition as one of
+     * "Moving" | "IgnitionOn" | "IgnitionOff" | "Towing"; the engine is running
+     * for the first two only.
+     *
+     * Mirrors movementStateOf() in the frontend's src/lib/api.ts. Staleness is
+     * handled by the caller, so "no_signal" is not returned here.
+     *
+     * @return 'moving'|'towing'|'idle'|'parked'
+     */
+    private static function movementState(float $speed, ?string $ignitionStatus): string
+    {
+        $inMotion = $speed > 0;
+
+        return match ($ignitionStatus) {
+            'Towing'      => 'towing',
+            'Moving'      => 'moving',
+            'IgnitionOn'  => $inMotion ? 'moving' : 'idle',
+            'IgnitionOff' => $inMotion ? 'towing' : 'parked',
+            // Unknown or missing ignition reading - speed is all we have.
+            default       => $inMotion ? 'moving' : 'parked',
+        };
     }
 }
