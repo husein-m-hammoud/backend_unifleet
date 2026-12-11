@@ -159,14 +159,34 @@ class SafeePollCommand extends Command
 
     private function lookbackTimestamp(): float
     {
+        $hours  = (int) env('SAFEE_LOOKBACK_HOURS', env('DSCO_LOOKBACK_HOURS', 24));
         $cached = Cache::get($this->key('last_sync_timestamp'));
 
-        if ($cached !== null) {
-            return (float) $cached;
+        // Floor the window at a fixed overlap rather than trusting the last
+        // sync stamp alone. The full poll runs every 5 minutes, so an
+        // incremental window is ~5 minutes wide - and a trip the provider
+        // publishes even slightly after it ends falls outside it and is then
+        // never asked for again. Re-requesting a fixed overlap every run costs
+        // nothing extra (Trip::updateOrCreate is keyed on
+        // provider + dsco_trip_id, so a re-fetch is an idempotent no-op) and
+        // makes the poll self-healing after an outage instead of leaving a
+        // permanent hole.
+        $floor = (float) now()->subHours(max(1, $this->minLookbackHours()))->timestamp;
+
+        if ($cached === null) {
+            return (float) now()->subHours($hours)->timestamp;
         }
 
-        $hours = (int) env('SAFEE_LOOKBACK_HOURS', env('DSCO_LOOKBACK_HOURS', 24));
-        return (float) now()->subHours($hours)->timestamp;
+        return min((float) $cached, $floor);
+    }
+
+    /**
+     * Minimum trip window, in hours. Read from config (not env) so it survives
+     * `config:cache` - env() returns its default once the config is cached.
+     */
+    private function minLookbackHours(): int
+    {
+        return (int) config('services.safee.trip_min_lookback_hours', 48);
     }
 
     /**

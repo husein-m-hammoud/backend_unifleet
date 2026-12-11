@@ -71,6 +71,17 @@ return [
             'fuel'   => env('SAFEE_POLL_FUEL', false),
             'weight' => env('SAFEE_POLL_WEIGHT', false),
         ],
+
+        /*
+         * Minimum trip window per full poll, in hours.
+         *
+         * The incremental window (last sync -> now) is only ~5 minutes wide, so
+         * a trip the provider publishes after it ends drops out of it and is
+         * never requested again. Trips are upserted on (provider, dsco_trip_id),
+         * so overlapping is an idempotent no-op that also backfills any hole an
+         * outage left behind.
+         */
+        'trip_min_lookback_hours' => (int) env('SAFEE_TRIP_MIN_LOOKBACK_HOURS', 48),
         'providers' => [
             // Alrakeen — paused 2026-10-29, RESUMED 2026-11-29 (client is working
             // with them again; their vehicles are due in the next release).

@@ -24,6 +24,15 @@ class SafeeApiService
     private SafeeAuthService $auth;
     private string $baseUrl;
 
+    /**
+     * Rows per page when walking a paginated endpoint. Explicit on purpose:
+     * pageSize 0 means "the server's default of 20", not "everything".
+     */
+    private const PAGE_SIZE = 200;
+
+    /** Ceiling so a server that ignores pageIndex cannot loop forever. */
+    private const MAX_PAGES = 50;
+
     public function __construct(SafeeAuthService|string|null $provider = null)
     {
         $this->auth    = $provider instanceof SafeeAuthService
@@ -193,20 +202,71 @@ class SafeeApiService
     }
 
     /**
-     * POST api/v2/vehicle/trips — trips for a vehicle between two dates.
-     * Body: {pageSize, pageIndex, filter: TripFilter}. pageSize 0 = no pagination.
+     * POST api/v2/vehicle/trips — ALL trips for a vehicle between two dates.
+     *
+     * ⚠️ pageSize 0 does NOT mean "no pagination". Verified against DSCO on
+     * 2026-12-11: the server treats 0 as its default page size of 20 and returns
+     * the OLDEST 20 trips in the window, ascending. One vehicle with 55 trips
+     * over 30 days answered 20 (newest 23 Nov) for pageSize 0 and 55 (newest
+     * 10 Dec) for pageSize 500 — the same request, same window.
+     *
+     * That silently truncated every fetch for six weeks: the call returned
+     * 200 OK with 20 old trips, nothing threw, and the reports were built on a
+     * trips table that stopped growing. Always page explicitly.
      */
-    public function getVehicleTrips(int $vehicleId, float $startDate, ?float $endDate = null, int $pageSize = 0, int $pageIndex = 0): array
+    public function getVehicleTrips(int $vehicleId, float $startDate, ?float $endDate = null): array
     {
-        return $this->post('api/v2/vehicle/trips', [
-            'pageSize'  => $pageSize,
-            'pageIndex' => $pageIndex,
-            'filter'    => [
-                'vehicleId' => $vehicleId,
-                'startDate' => $startDate,
-                'endDate'   => $endDate,
-            ],
-        ]) ?? [];
+        return $this->paginate('api/v2/vehicle/trips', [
+            'vehicleId' => $vehicleId,
+            'startDate' => $startDate,
+            'endDate'   => $endDate,
+        ]);
+    }
+
+    /**
+     * Walk a paginated Safee endpoint ({pageSize, pageIndex, filter}) to the end.
+     *
+     * Stops on an empty page, a short page, or a page that adds no new ids —
+     * that last guard matters because a server that ignores `pageIndex` would
+     * otherwise hand back page 0 forever.
+     */
+    private function paginate(string $endpoint, array $filter): array
+    {
+        $rows = [];
+        $seen = [];
+
+        for ($pageIndex = 0; $pageIndex < self::MAX_PAGES; $pageIndex++) {
+            $page = $this->post($endpoint, [
+                'pageSize'  => self::PAGE_SIZE,
+                'pageIndex' => $pageIndex,
+                'filter'    => $filter,
+            ]) ?? [];
+
+            if ($page === []) {
+                break;
+            }
+
+            $added = 0;
+            foreach ($page as $row) {
+                $id = $row['id'] ?? null;
+
+                if ($id !== null) {
+                    if (isset($seen[$id])) {
+                        continue;
+                    }
+                    $seen[$id] = true;
+                }
+
+                $rows[] = $row;
+                $added++;
+            }
+
+            if ($added === 0 || count($page) < self::PAGE_SIZE) {
+                break;
+            }
+        }
+
+        return $rows;
     }
 
     /**
@@ -249,17 +309,13 @@ class SafeeApiService
         return $this->post('api/v2/driver/list-info', [], 'drivers') ?? [];
     }
 
-    /** POST api/v2/driver/trips — trips for a driver. Body: {pageSize, pageIndex, filter: DriverTripFilter}. */
-    public function getDriverTrips(int $driverId, float $startDate, ?float $endDate = null, int $pageSize = 0, int $pageIndex = 0): array
+    /** POST api/v2/driver/trips — ALL trips for a driver. Pages like getVehicleTrips(); see the pageSize note there. */
+    public function getDriverTrips(int $driverId, float $startDate, ?float $endDate = null): array
     {
-        return $this->post('api/v2/driver/trips', [
-            'pageSize'  => $pageSize,
-            'pageIndex' => $pageIndex,
-            'filter'    => [
-                'driverId'  => $driverId,
-                'startDate' => $startDate,
-                'endDate'   => $endDate,
-            ],
-        ]) ?? [];
+        return $this->paginate('api/v2/driver/trips', [
+            'driverId'  => $driverId,
+            'startDate' => $startDate,
+            'endDate'   => $endDate,
+        ]);
     }
 }
