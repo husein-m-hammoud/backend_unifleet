@@ -38,7 +38,8 @@ class SafeePollCommand extends Command
                                 {provider? : Provider key (default: all configured)}
                                 {--force     : Ignore interval check and run immediately}
                                 {--live-only : Only sync live positions + run alert detection (fast, near-real-time map)}
-                                {--backfill  : Fetch full position history and fill vehicle_positions}';
+                                {--backfill  : Fetch full position history and fill vehicle_positions}
+                                {--trip-hours= : Widen the trip window to N hours (one-off recovery after a gap)}';
     protected $description = 'Poll the Safee Tracking API and sync data into the database';
 
     private SafeeApiService $api;
@@ -186,6 +187,14 @@ class SafeePollCommand extends Command
      */
     private function minLookbackHours(): int
     {
+        // --trip-hours wins so a recovery run does not need the config cache
+        // rebuilt on a live box (config:cache makes env() useless at runtime).
+        $override = $this->option('trip-hours');
+
+        if ($override !== null && $override !== '' && (int) $override > 0) {
+            return (int) $override;
+        }
+
         return (int) config('services.safee.trip_min_lookback_hours', 48);
     }
 
