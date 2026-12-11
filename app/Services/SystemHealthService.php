@@ -225,13 +225,35 @@ class SystemHealthService
             }),
 
             $this->guard('last_trip', function () {
+                // Age IS the check. This previously reported OK for any
+                // non-empty trips table, so a table whose newest row was 30
+                // days old passed green while every report silently rendered
+                // against nothing - which is exactly how a six-week trip
+                // outage went unnoticed (see getVehicleTrips()).
+                //
+                // The threshold is generous because trips legitimately lag
+                // positions: they only exist once a journey ends, so an idle
+                // weekend is normal and must not page anyone.
+                $threshold = (float) Setting::get('trip_stale_threshold_hours', 48);
+
                 $lastTrip = DB::table('trips')->max('start_time');
 
-                return $this->check('last_trip', 'Newest trip',
-                    $lastTrip === null ? self::WARN : self::OK,
-                    $lastTrip === null ? 'none' : $this->human($this->ageHours($lastTrip)) . ' ago',
-                    'Trips arrive on the 5-minute full poll, so they lag positions.',
-                    ['at' => $this->iso($lastTrip)],
+                if ($lastTrip === null) {
+                    return $this->check('last_trip', 'Newest trip', self::WARN, 'none',
+                        'No trips stored at all. Reports and AI Insights read this table, so they will be empty.');
+                }
+
+                $age = $this->ageHours($lastTrip);
+
+                return $this->check(
+                    'last_trip',
+                    'Newest trip',
+                    $age > $threshold ? self::FAIL : self::OK,
+                    $this->human($age) . ' ago',
+                    $age > $threshold
+                        ? "Stale past the {$threshold}h threshold while positions keep arriving - the full poll's trip step is failing silently. Reports read this table, so they are empty. Check api/v2/vehicle/trips."
+                        : "Threshold {$threshold}h. Trips arrive on the 5-minute full poll, so they lag positions.",
+                    ['at' => $this->iso($lastTrip), 'age_hours' => round($age, 2)],
                 );
             }),
 

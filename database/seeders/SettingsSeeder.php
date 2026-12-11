@@ -99,6 +99,14 @@ class SettingsSeeder extends Seeder
                 'description' => 'Hours without a fresh GPS fix fleet-wide before the health check reports the pipeline as stale. This is the check that would have caught the September 2026 outage on day one instead of day fourteen.',
                 'group'       => 'monitoring',
             ],
+            [
+                'key'         => 'trip_stale_threshold_hours',
+                'value'       => '48',
+                'type'        => 'integer',
+                'label'       => 'Trip Stale Threshold',
+                'description' => 'Hours without a newer trip before the health check fails. Trips lag positions (a trip only exists once a journey ends), so this is deliberately looser than the GPS threshold - but it must fire: trips frozen while positions keep arriving means the full poll\'s trip step is broken, and every report silently renders against an empty table.',
+                'group'       => 'monitoring',
+            ],
 
             // ── Fleet health scoring ──────────────────────────────
             // These three are weights in a weighted average and should sum to 1.
