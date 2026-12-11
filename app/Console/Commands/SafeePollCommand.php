@@ -175,11 +175,15 @@ class SafeePollCommand extends Command
         // permanent hole.
         $floor = (float) now()->subHours(max(1, $this->minLookbackHours()))->timestamp;
 
-        if ($cached === null) {
-            return (float) now()->subHours($hours)->timestamp;
-        }
+        // The floor applies to BOTH branches. Returning the cold-start window
+        // directly would ignore it whenever the cache is empty - which is
+        // exactly the state a recovery run starts from, so --trip-hours would
+        // be silently dropped on the one run that needs it.
+        $start = $cached !== null
+            ? (float) $cached
+            : (float) now()->subHours($hours)->timestamp;
 
-        return min((float) $cached, $floor);
+        return min($start, $floor);
     }
 
     /**
