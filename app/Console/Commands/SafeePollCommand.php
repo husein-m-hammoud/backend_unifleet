@@ -49,9 +49,10 @@ class SafeePollCommand extends Command
     {
         // The full poll's trip/telemetry step (step 7) can exceed PHP's default
         // 128M and fatal mid-run, which silently freezes trips + fuel while live
-        // positions keep flowing. Raise the ceiling so a full sync always finishes.
-        // Override via SAFEE_POLL_MEMORY_LIMIT if a bigger fleet needs more.
-        ini_set('memory_limit', env('SAFEE_POLL_MEMORY_LIMIT', '512M'));
+        // positions keep flowing. Raise the ceiling so a full sync always
+        // finishes. Config, not env(): deploy.sh runs config:cache, after which
+        // env() only ever returns its own default.
+        $this->raiseMemoryLimit((string) config('services.safee.poll_memory_limit', '512M'));
 
         $providers = $this->argument('provider')
             ? [$this->argument('provider')]
@@ -185,6 +186,47 @@ class SafeePollCommand extends Command
      * Minimum trip window, in hours. Read from config (not env) so it survives
      * `config:cache` - env() returns its default once the config is cached.
      */
+    /**
+     * Raise the memory ceiling, never lower it.
+     *
+     * A plain ini_set() would clamp an explicit `php -d memory_limit=2G` back
+     * down to the configured value, so a recovery run would die at 512M no
+     * matter what the operator asked for - silently, because ini_set() just
+     * returns false.
+     */
+    private function raiseMemoryLimit(string $limit): void
+    {
+        $current = $this->memoryBytes((string) ini_get('memory_limit'));
+        $wanted  = $this->memoryBytes($limit);
+
+        // -1 is unlimited and beats any finite ceiling.
+        if ($current === -1 || ($wanted !== -1 && $wanted <= $current)) {
+            return;
+        }
+
+        ini_set('memory_limit', $limit);
+    }
+
+    /** PHP shorthand ("512M", "2G", "-1") to bytes. */
+    private function memoryBytes(string $value): int
+    {
+        $value = trim($value);
+
+        if ($value === '-1') {
+            return -1;
+        }
+
+        $unit   = strtolower(substr($value, -1));
+        $number = (int) $value;
+
+        return match ($unit) {
+            'g'     => $number * 1024 * 1024 * 1024,
+            'm'     => $number * 1024 * 1024,
+            'k'     => $number * 1024,
+            default => $number,
+        };
+    }
+
     private function minLookbackHours(): int
     {
         // --trip-hours wins so a recovery run does not need the config cache
@@ -600,7 +642,13 @@ class SafeePollCommand extends Command
         $startDate = $this->lookbackTimestamp();
         $endDate   = microtime(true);
 
-        $activeVehicles = Vehicle::active()->where('provider', $this->provider)->get();
+        // lazyById(), not get(): a recovery run walks a wide window over the
+        // whole fleet, and holding every hydrated model for the duration of
+        // hundreds of HTTP round-trips is what pushed this step past its
+        // ceiling. Lazy keeps one chunk alive at a time.
+        $scope          = fn () => Vehicle::active()->where('provider', $this->provider);
+        $activeVehicles = $scope()->lazyById(50);
+        $total          = $scope()->count();
 
         // Read once, not per vehicle. See config/services.php 'safee.poll' for
         // why fuel and weight are off: the provider answers both with
@@ -617,6 +665,11 @@ class SafeePollCommand extends Command
                 . ' (provider returns no data; SAFEE_POLL_FUEL / SAFEE_POLL_WEIGHT to re-enable)');
         }
 
+        $windowHours = round((microtime(true) - $startDate) / 3600);
+        $this->line("  Trips: {$total} vehicles over the last {$windowHours}h");
+
+        $done = 0;
+
         foreach ($activeVehicles as $vehicle) {
             $this->syncVehicleTrips($vehicle, $startDate, $endDate);
 
@@ -628,6 +681,17 @@ class SafeePollCommand extends Command
 
             if ($pollWeight) {
                 $this->syncVehicleWeight($vehicle);
+            }
+
+            $done++;
+
+            // A recovery run takes many minutes. Without this it is impossible
+            // to tell a slow poll from a wedged one, and the last outage was
+            // prolonged by exactly that ambiguity.
+            if ($done % 25 === 0 || $done === $total) {
+                $mb = round(memory_get_usage(true) / 1048576);
+                $this->line("    {$done}/{$total} vehicles · {$mb} MB");
+                gc_collect_cycles();
             }
         }
     }

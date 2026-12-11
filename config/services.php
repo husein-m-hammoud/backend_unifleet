@@ -82,6 +82,12 @@ return [
          * outage left behind.
          */
         'trip_min_lookback_hours' => (int) env('SAFEE_TRIP_MIN_LOOKBACK_HOURS', 48),
+
+        /*
+         * Memory ceiling for the poll. Only ever RAISES the limit, so an
+         * explicit `php -d memory_limit=2G` on a recovery run still wins.
+         */
+        'poll_memory_limit' => env('SAFEE_POLL_MEMORY_LIMIT', '512M'),
         'providers' => [
             // Alrakeen — paused 2026-10-29, RESUMED 2026-11-29 (client is working
             // with them again; their vehicles are due in the next release).
