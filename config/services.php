@@ -80,8 +80,16 @@ return [
          * never requested again. Trips are upserted on (provider, dsco_trip_id),
          * so overlapping is an idempotent no-op that also backfills any hole an
          * outage left behind.
+         *
+         * KEEP THIS SMALL. This runs every 5 minutes against the WHOLE fleet,
+         * so the cost is (window x vehicles x pages) every cycle. It was first
+         * set to 48 and took production down the same night: the box had been
+         * up 36 days without an OOM kill and logged 8 within hours of the
+         * deploy, each process reaching 5-6 GB. 6 hours is ample - it is
+         * insurance against a late-published trip, not a backfill. Use
+         * `safee:poll --trip-hours=N` for recovery instead of widening this.
          */
-        'trip_min_lookback_hours' => (int) env('SAFEE_TRIP_MIN_LOOKBACK_HOURS', 48),
+        'trip_min_lookback_hours' => (int) env('SAFEE_TRIP_MIN_LOOKBACK_HOURS', 6),
 
         /*
          * Memory ceiling for the poll. Only ever RAISES the limit, so an

@@ -692,10 +692,20 @@ class SafeePollCommand extends Command
             // A recovery run takes many minutes. Without this it is impossible
             // to tell a slow poll from a wedged one, and the last outage was
             // prolonged by exactly that ambiguity.
+            // Report real RESIDENT memory, not PHP's accounting. The two
+            // diverge badly here: the OOM-killed polls reached 6 GB RSS while
+            // PHP's own usage stayed under its 512 MB limit the whole time,
+            // because each vehicle's batch was freed inside PHP without the
+            // allocator handing the pages back to the OS. RSS is the number
+            // the kernel kills on, so RSS is the number to watch.
             if ($done % 25 === 0 || $done === $total) {
-                $mb = round(memory_get_usage(true) / 1048576);
-                $this->line("    {$done}/{$total} vehicles · {$mb} MB");
                 gc_collect_cycles();
+
+                $php = round(memory_get_usage(true) / 1048576);
+                $rss = round((int) (@file_get_contents('/proc/self/statm') ? explode(' ', file_get_contents('/proc/self/statm'))[1] * 4096 : 0) / 1048576);
+
+                $this->line("    {$done}/{$total} vehicles · php {$php} MB"
+                    . ($rss > 0 ? " · rss {$rss} MB" : ''));
             }
         }
     }

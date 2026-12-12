@@ -30,8 +30,18 @@ class SafeeApiService
      */
     private const PAGE_SIZE = 200;
 
-    /** Ceiling so a server that ignores pageIndex cannot loop forever. */
-    private const MAX_PAGES = 50;
+    /**
+     * Ceiling so a server that ignores pageIndex cannot loop forever.
+     *
+     * 10 pages x 200 rows = 2,000 trips per vehicle, which is far more than
+     * any sane window holds. It was 50, and 50 x 200 x 219 vehicles is ~2M
+     * rows of decoded JSON per poll - the process RSS climbed to 6 GB even
+     * though PHP's own memory_limit never tripped, because each vehicle's
+     * batch was freed inside PHP without the allocator returning it to the OS.
+     * A run that needs more than this ceiling wants --trip-hours, not a
+     * bigger ceiling.
+     */
+    private const MAX_PAGES = 10;
 
     public function __construct(SafeeAuthService|string|null $provider = null)
     {
