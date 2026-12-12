@@ -165,13 +165,18 @@ class AlertEngineService
         $this->zoneIdleThresholds = $zonesWithIdle->pluck('idle_threshold', 'id')->all();
         $this->zoneIdleNames      = $zonesWithIdle->pluck('name', 'id')->all();
 
-        // Latest valid position per vehicle (DISTINCT ON via subquery)
-        $positions = VehiclePosition::whereIn('vehicle_id', $vehicleIds)
+        // Latest valid position per vehicle, reduced IN POSTGRES.
+        //
+        // This said "DISTINCT ON via subquery" while doing nothing of the kind:
+        // get() pulled EVERY position row for every vehicle into PHP and
+        // unique() then threw almost all of them away. With 2.4M rows in
+        // vehicle_positions that is gigabytes per poll, and it grew with the
+        // table until the poll started dying here - before the trip step, which
+        // is why trips silently stopped. Same fix already used in
+        // VehicleController::live() and DashboardController::index().
+        $positions = $this->latestPerVehicle(VehiclePosition::query(), $vehicleIds)
             ->where('lat', '!=', 0)
-            ->orderBy('vehicle_id')
-            ->orderByDesc('time')
-            ->get()
-            ->unique('vehicle_id');
+            ->get();
 
         foreach ($positions as $pos) {
             $vehicle = Vehicle::find($pos->vehicle_id);
@@ -662,19 +667,39 @@ class AlertEngineService
      *   live → no_signal  → open a `no_signal` alert (meta.last_seen = last fix)
      *   no_signal → live  → auto-resolve the open `no_signal` alert (back online)
      */
+    /**
+     * Newest row per vehicle, reduced by Postgres instead of by PHP.
+     *
+     * `DISTINCT ON (vehicle_id)` with a matching ORDER BY returns exactly one
+     * row per vehicle and uses the existing (vehicle_id, time) index. The
+     * alternative - get() then unique() - transfers and hydrates every
+     * historical row first, which is unbounded in the size of a time-series
+     * table that grows by thousands of rows an hour.
+     *
+     * @param  \Illuminate\Database\Eloquent\Builder  $query
+     * @param  array<int>  $vehicleIds
+     */
+    private function latestPerVehicle($query, array $vehicleIds)
+    {
+        return $query
+            ->whereIn('vehicle_id', $vehicleIds)
+            ->select(\DB::raw('DISTINCT ON (vehicle_id) *'))
+            ->orderBy('vehicle_id')
+            ->orderByDesc('time');
+    }
+
     public function checkSignalState(array $vehicleIds): void
     {
         if (empty($vehicleIds)) {
             return;
         }
 
-        // Latest valid position per vehicle
-        $positions = VehiclePosition::whereIn('vehicle_id', $vehicleIds)
+        // Latest valid position per vehicle, reduced in Postgres - see
+        // latestPerVehicle(). Loading the whole table here is what exhausted
+        // memory mid-poll.
+        $positions = $this->latestPerVehicle(VehiclePosition::query(), $vehicleIds)
             ->where('lat', '!=', 0)
-            ->orderBy('vehicle_id')
-            ->orderByDesc('time')
-            ->get()
-            ->unique('vehicle_id');
+            ->get();
 
         $threshold = now()->subMinutes($this->noSignalThresholdMin);
 
@@ -804,12 +829,9 @@ class AlertEngineService
 
     private function checkFleetLowFuel(array $vehicleIds): void
     {
-        // Latest fuel log per vehicle in one bulk query
-        $fuelLogs = VehicleFuelLog::whereIn('vehicle_id', $vehicleIds)
-            ->orderBy('vehicle_id')
-            ->orderByDesc('time')
-            ->get()
-            ->unique('vehicle_id');
+        // Latest fuel log per vehicle, reduced in Postgres - see
+        // latestPerVehicle().
+        $fuelLogs = $this->latestPerVehicle(VehicleFuelLog::query(), $vehicleIds)->get();
 
         foreach ($fuelLogs as $fuel) {
             $vehicle = Vehicle::find($fuel->vehicle_id);
