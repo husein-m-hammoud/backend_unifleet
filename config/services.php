@@ -81,15 +81,19 @@ return [
          * so overlapping is an idempotent no-op that also backfills any hole an
          * outage left behind.
          *
-         * KEEP THIS SMALL. This runs every 5 minutes against the WHOLE fleet,
-         * so the cost is (window x vehicles x pages) every cycle. It was first
-         * set to 48 and took production down the same night: the box had been
-         * up 36 days without an OOM kill and logged 8 within hours of the
-         * deploy, each process reaching 5-6 GB. 6 hours is ample - it is
-         * insurance against a late-published trip, not a backfill. Use
-         * `safee:poll --trip-hours=N` for recovery instead of widening this.
+         * Must exceed the provider's publish lag or trips are never seen: the
+         * filter is on trip START time, so a journey published hours after it
+         * ends has already fallen out of a narrow window by the time it
+         * appears. A 2h window was tried and DSCO trips stopped arriving
+         * entirely.
+         *
+         * Window size turned out to be nearly free once the real memory sink
+         * was fixed (see AlertEngineService::latestPerVehicle). Measured on
+         * production, 219 vehicles: 24h = 63 MB RSS, 168h = 64 MB, 720h =
+         * 65 MB. The 6 GB OOM kills were never the window - they were a query
+         * loading 2.4M position rows per poll.
          */
-        'trip_min_lookback_hours' => (int) env('SAFEE_TRIP_MIN_LOOKBACK_HOURS', 6),
+        'trip_min_lookback_hours' => (int) env('SAFEE_TRIP_MIN_LOOKBACK_HOURS', 24),
 
         /*
          * Memory ceiling for the poll. Only ever RAISES the limit, so an

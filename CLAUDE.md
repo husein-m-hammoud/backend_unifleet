@@ -808,6 +808,49 @@ Every vehicle/driver/site/alert/dashboard query funnels through `$user->vehicleQ
 - **IMPORTANT data reality:** 0 Driver rows / 0 trips with `driver_id` → safety is **per-vehicle not per-driver** (auto-upgrades when driver data lands). `vehicle_zone` only ~5 rows → zone activity is sparse.
 - **Deferred:** harsh-braking (no source column → safety = over_speed + idle only); admin UI for the health/risk weight settings; driver-level reporting; fuel pillar.
 
+### ⚠️ The 2026-12-12 trip outage — read before touching the poller
+
+Trips stopped on **11 Nov 2026** and nobody noticed until the client filed a
+report on 25 Nov saying "daily and weekly reports show no data". GPS kept
+arriving the whole time, so the platform looked healthy. Three separate
+defects, in order of what actually mattered:
+
+1. **`AlertEngineService` reduced latest-row-per-vehicle in PHP, not Postgres.**
+   Three places did `VehiclePosition::whereIn(...)->get()->unique('vehicle_id')`
+   — hydrating **every historical row** (2.4M on production) to keep one per
+   vehicle. The comment above one of them even claimed "DISTINCT ON via
+   subquery". It grew with the table and crossed the memory ceiling around
+   11 Nov; `checkSignalState()` runs **before** the trip step, so the poll died
+   there every cycle and trips were never written. **A PHP memory exhaustion is
+   a fatal error, not a Throwable**, so the `try/catch` around each sweep never
+   caught it and nothing was logged. Raising the limit 128M → 512M → 2G only
+   moved the date it would fail. Fixed with `latestPerVehicle()` (DISTINCT ON).
+   Poll peak fell from 6 GB to 65 MB.
+
+2. **`pageSize: 0` does not mean "no pagination".** Safee treats it as its
+   default page size of 20 and returns the OLDEST 20 in the window. Verified:
+   one vehicle, same 30-day window, answered 20 trips (newest 23 Nov) at
+   pageSize 0 and 55 (newest 10 Dec) at pageSize 500. Always page explicitly;
+   `MAX_PAGES` bounds it so a server that ignores `pageIndex` cannot loop.
+
+3. **`unifleet:doctor`'s `last_trip` check never looked at the age** — it was
+   OK for any non-empty table, so "Newest trip 30.6 days ago" rendered as a
+   green tick for six weeks. Now fails past `trip_stale_threshold_hours`.
+
+**Two traps that cost hours on the day:**
+
+- **`ini_set('memory_limit', ...)` lowers as readily as it raises**, so
+  `php -d memory_limit=2G artisan ...` was silently clamped back down, and
+  `ini_set` returns false rather than erroring. Use `raiseMemoryLimit()`.
+- **`env()` is inert after `config:cache`**, which `deploy.sh` runs. Anything
+  read at runtime must come from `config()`.
+
+**The trip window must exceed the provider's publish lag** — the filter is on
+trip START time, so a journey published hours after it ends is already outside
+a narrow window. A 2h window stopped DSCO trips entirely. Window size is nearly
+free now (24h/168h/720h all measured at 63-65 MB RSS); the OOM was never the
+window.
+
 ### Critical DB notes
 - **DB timezone (`timestamptz`):** the pgsql connection forces `timezone => UTC` (`config/database.php`, override `DB_TIMEZONE`). Required so the time-series `time` column (`timestamptz`) stores true UTC instants. Without it the session inherits the server tz (dev machine = `Asia/Beirut`) and Laravel's naive datetime strings get reinterpreted, storing `time` −3h off. Only the 5 `time` columns are `timestamptz`; every other column is `timestamp` (without tz) and is unaffected. A one-time correction already fixed existing dev rows (`UPDATE … SET time = (time AT TIME ZONE 'Asia/Beirut') AT TIME ZONE 'UTC'`). **Production (fresh RDS) needs only the config — do NOT run that correction there** (data is written correct from the start, so it would double-shift).
 - Local DB holds both retired `provider='dsco'` rows (old test data — left untouched by Alrakeen polls) and live `provider='alrakeen'` rows. All entity queries/upserts are provider-scoped.
