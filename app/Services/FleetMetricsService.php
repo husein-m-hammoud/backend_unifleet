@@ -127,7 +127,11 @@ class FleetMetricsService
         $vehicles = Vehicle::whereIn('id', $ids)
             ->get(['id', 'plate_no', 'type', 'vehicle_make', 'vehicle_model']);
 
-        return $vehicles->map(function (Vehicle $v) use ($trips, $overSpeed) {
+        // Built once, not per row: it reads the bands table and the global
+        // settings in its constructor.
+        $rating = new \App\Services\IdleRatingService();
+
+        return $vehicles->map(function (Vehicle $v) use ($trips, $overSpeed, $rating) {
             $t          = $trips->get($v->id);
             $tripCount  = $t ? (int) $t->trip_count : 0;
             $distanceKm = $t ? round(((float) $t->distance_m) / 1000, 1) : 0.0;
@@ -147,6 +151,14 @@ class FleetMetricsService
                 'engine_min'   => $engineMin,
                 'idle_pct'     => $engineMin > 0 ? round($idleMin / $engineMin * 100, 1) : 0.0,
                 'driving_pct'  => $engineMin > 0 ? round($drivingMin / $engineMin * 100, 1) : 0.0,
+                // Judged against this machine's own band, not a fleet-wide
+                // cut-off - see IdleRatingService. Null with no engine time:
+                // a unit that never ran has no idle share to rate, and
+                // labelling it "Normal" would read as a clean bill of health.
+                'idle_rating'  => $engineMin > 0
+                    ? $rating->rate($v->type, $engineMin > 0 ? $idleMin / $engineMin * 100 : null)
+                    : null,
+                'idle_bands'   => $rating->bandsFor($v->type),
                 'max_speed'    => $t ? round((float) $t->max_speed, 1) : 0.0,
                 'over_speed'   => (int) ($overSpeed[$v->id] ?? 0),
                 'used'         => $tripCount > 0,

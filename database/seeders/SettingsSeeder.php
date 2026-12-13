@@ -108,6 +108,35 @@ class SettingsSeeder extends Seeder
                 'group'       => 'monitoring',
             ],
 
+            // ── Idle rating bands (fallback for types with no override) ──
+            // Upper bound of each band as a %% of engine-on time; above
+            // `high_max` is "Very High Idle". Per-type overrides live in
+            // `vehicle_type_idle_bands` - these only catch types with no row.
+            [
+                'key'         => 'idle_band_normal_max',
+                'value'       => '25',
+                'type'        => 'integer',
+                'label'       => 'Idle Band: Normal up to (%)',
+                'description' => 'Idle share of engine-on time, in percent, up to which a vehicle is rated Normal. Used only for vehicle types with no band of their own.',
+                'group'       => 'alerts',
+            ],
+            [
+                'key'         => 'idle_band_medium_max',
+                'value'       => '50',
+                'type'        => 'integer',
+                'label'       => 'Idle Band: Medium up to (%)',
+                'description' => 'Idle share up to which a vehicle is rated Medium Idle. Must sit between the Normal and High bounds.',
+                'group'       => 'alerts',
+            ],
+            [
+                'key'         => 'idle_band_high_max',
+                'value'       => '75',
+                'type'        => 'integer',
+                'label'       => 'Idle Band: High up to (%)',
+                'description' => 'Idle share up to which a vehicle is rated High Idle. Anything above this is Very High Idle.',
+                'group'       => 'alerts',
+            ],
+
             // ── Fleet health scoring ──────────────────────────────
             // These three are weights in a weighted average and should sum to 1.
             [

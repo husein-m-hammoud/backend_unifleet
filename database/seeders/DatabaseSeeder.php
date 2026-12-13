@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call(EmailEventsSeeder::class);
         $this->seedOwnerAccount();
         $this->call(SettingsSeeder::class);
+        $this->call(IdleBandSeeder::class);
     }
 
     /**
