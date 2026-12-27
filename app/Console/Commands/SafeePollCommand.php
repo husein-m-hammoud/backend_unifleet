@@ -91,6 +91,7 @@ class SafeePollCommand extends Command
             try {
                 $newPositionVehicleIds = $this->syncLiveState();
                 $this->runAlertEngine($newPositionVehicleIds);
+                $this->runZoneTripTracker($newPositionVehicleIds);
             } catch (\Throwable $e) {
                 Log::error("[Safee:{$provider}] Live poll failed: " . $e->getMessage(), ['exception' => $e]);
                 $this->error("[Safee:{$provider}] Live poll failed: " . $e->getMessage());
@@ -116,6 +117,7 @@ class SafeePollCommand extends Command
             $this->runAlertEngine($newPositionVehicleIds);
             $this->runSignalStateSweep();
             $this->runZonePresenceSweep();
+            $this->runZoneTripTracker(null); // all open trips: catches up after an outage
             $this->syncTripsAndTelemetry();
 
             if ($this->option('backfill')) {
@@ -406,6 +408,14 @@ class SafeePollCommand extends Command
             ->pluck('dsco_vehicle_id')
             ->flip();
 
+        // Plate / door no / ownership / status: written only for fields whose
+        // source is "API" (Settings → Vehicle fields). UNIFLEET-sourced fields
+        // are never overwritten here.
+        $fieldSources = new \App\Services\VehicleFieldSources();
+        $existing = Vehicle::where('provider', $this->provider)
+            ->get(['id', 'dsco_vehicle_id', 'plate_no', 'door_number', 'ownership', 'operational_status'])
+            ->keyBy(fn ($v) => (string) $v->dsco_vehicle_id);
+
         foreach ($rows as $row) {
             if ($blocked->has($row['id'])) {
                 continue; // deleted; skip re-import
@@ -420,11 +430,21 @@ class SafeePollCommand extends Command
                     ->value('id');
             }
 
+            $before  = $existing->get((string) $row['id']);
+            $managed = $fieldSources->fromApiRow($row, $before === null);
+            $fromApi = $managed['attributes'];
+            if ($before === null && ! isset($fromApi['plate_no'])) {
+                $fromApi['plate_no'] = (string) ($row['plateNo'] ?? ''); // column is required
+            }
+            if (isset($fromApi['operational_status']) && $fromApi['operational_status'] !== $before?->operational_status) {
+                $fromApi['operational_status_changed_at'] = $now;
+            }
+
             $vehicle = Vehicle::updateOrCreate(
                 ['provider' => $this->provider, 'dsco_vehicle_id' => $row['id']],
-                [
+                $fromApi + [
+                    'api_values'               => $managed['api_values'] ?: null,
                     'dsco_uuid'                => $row['uuid'] ?? null,
-                    'plate_no'                 => $row['plateNo'],
                     'type'                     => $row['type'] ?? null,
                     'dsco_company_id'          => $row['company']['id'] ?? null,
                     'dsco_company_name'        => $row['company']['name'] ?? null,
@@ -449,6 +469,22 @@ class SafeePollCommand extends Command
             );
 
             $this->trackDriverAssignment($vehicle, $localDriverId);
+
+            // Audit API-driven changes to the managed fields (not on first import).
+            if ($before !== null) {
+                foreach ($fromApi as $field => $value) {
+                    if (array_key_exists($field, \App\Services\VehicleFieldSources::FIELDS) && (string) $before->{$field} !== (string) $value) {
+                        \App\Models\VehicleDetailChangelog::create([
+                            'vehicle_id' => $vehicle->id,
+                            'field'      => $field,
+                            'old_value'  => $before->{$field},
+                            'new_value'  => $value,
+                            'source'     => 'api',
+                            'changed_at' => $now,
+                        ]);
+                    }
+                }
+            }
         }
 
         $this->disableMissing(Vehicle::class, 'dsco_vehicle_id', $seenIds);
@@ -603,6 +639,29 @@ class SafeePollCommand extends Command
         } catch (\Throwable $e) {
             Log::error('[AlertEngine] Failed: ' . $e->getMessage(), ['exception' => $e]);
             $this->warn('[AlertEngine] Error: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Advance planned zone trips (departed / arrived). `null` = every open trip
+     * of every provider, used on the full poll so a trip still closes after a
+     * gap in the live poll. Isolated like the alert engine: a failure here
+     * must never stop positions or trips from being stored.
+     */
+    private function runZoneTripTracker(?array $vehicleIds): void
+    {
+        if ($vehicleIds !== null && empty($vehicleIds)) {
+            return;
+        }
+
+        try {
+            $r = (new \App\Services\ZoneTripTracker())->track($vehicleIds);
+            if ($r['checked'] > 0) {
+                $this->line("[ZoneTrips] checked {$r['checked']}, departed {$r['departed']}, arrived {$r['arrived']}.");
+            }
+        } catch (\Throwable $e) {
+            Log::error('[ZoneTrips] Failed: ' . $e->getMessage(), ['exception' => $e]);
+            $this->warn('[ZoneTrips] Error: ' . $e->getMessage());
         }
     }
 

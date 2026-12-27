@@ -99,6 +99,9 @@ class VehicleController extends Controller
                     'plate_no'       => $vehicle->plate_no,
                     'type'           => $vehicle->type,
                     'status'         => $vehicle->status,
+                    'door_number'        => $vehicle->door_number,
+                    'ownership'          => $vehicle->ownership,
+                    'operational_status' => $vehicle->operational_status ?? 'working',
                     'site'           => $site
                         ? ['id' => $site->id, 'name' => $site->name]
                         : null,
@@ -381,6 +384,7 @@ class VehicleController extends Controller
             'driver'        => $v->currentDriver
                 ? ['id' => $v->currentDriver->id, 'name' => $v->currentDriver->name]
                 : null,
+            ...VehicleDetailsController::details($v),
         ];
     }
 

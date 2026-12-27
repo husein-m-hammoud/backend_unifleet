@@ -26,7 +26,7 @@ class UserController extends Controller
      * (DashboardSidebar.tsx; fuel 2026-09-09, heatmap 2026-10-04). Re-add them here + in the frontend
      * GRANTABLE_PAGES (api.ts) when that nav link is restored.
      */
-    public const GRANTABLE_PAGES = ['dashboard', 'map', 'vehicles', 'alerts', 'ai', 'reports'];
+    public const GRANTABLE_PAGES = ['dashboard', 'map', 'vehicles', 'trips', 'alerts', 'ai', 'reports'];
 
     private const ROLES = ['owner', 'admin', 'support', 'user'];
 

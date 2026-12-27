@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ActivityController;
 use App\Http\Controllers\Api\AlertController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\AuthController;
@@ -13,7 +14,9 @@ use App\Http\Controllers\Api\SettingController;
 use App\Http\Controllers\Api\SiteController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\VehicleController;
+use App\Http\Controllers\Api\VehicleDetailsController;
 use App\Http\Controllers\Api\ZoneController;
+use App\Http\Controllers\Api\ZoneTripController;
 use Illuminate\Support\Facades\Route;
 
 // ─── Public ──────────────────────────────────────────────────────────────────
@@ -66,6 +69,8 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\RefreshSafeeToken::class
         Route::get('{id}/zones',  [ZoneController::class, 'vehicleZones']);   // assigned zones
         Route::put('{id}/zones',  [ZoneController::class, 'setVehicleZones']); // assign (admin)
         Route::get('{id}/zone-log', [ZoneController::class, 'vehicleZoneLog']); // assignment history
+        Route::put('{id}/details',  [VehicleDetailsController::class, 'update'])->whereNumber('id'); // door no / ownership / status (canEditVehicles)
+        Route::get('{id}/detail-log', [VehicleDetailsController::class, 'log'])->whereNumber('id');
         Route::delete('{id}',     [VehicleController::class, 'destroy'])->whereNumber('id'); // manager-only, no-signal only
     });
 
@@ -91,6 +96,24 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\RefreshSafeeToken::class
     Route::get('zones',              [ZoneController::class, 'index']);
     Route::post('zones',             [ZoneController::class, 'storeZone']);
     Route::put('zones/{id}',         [ZoneController::class, 'update'])->whereNumber('id');
+
+    // Activities: named job in one zone with a set of vehicles. Reads for
+    // managers + support, writes managers only (enforced in the controller).
+    Route::get('activities',         [ActivityController::class, 'index']);
+    Route::post('activities',        [ActivityController::class, 'store']);
+    Route::put('activities/{id}',    [ActivityController::class, 'update'])->whereNumber('id');
+    Route::delete('activities/{id}', [ActivityController::class, 'destroy'])->whereNumber('id');
+
+    // Planned zone-to-zone trips (page-gated; writes need canEditVehicles,
+    // enforced in the controller). Specific paths before {id}.
+    Route::middleware('page:trips')->group(function () {
+        Route::get('zone-trips',                    [ZoneTripController::class, 'index']);
+        Route::get('zone-trips/where/{vehicleId}',  [ZoneTripController::class, 'where'])->whereNumber('vehicleId');
+        Route::post('zone-trips',                   [ZoneTripController::class, 'store']);
+        Route::post('zone-trips/refresh',           [ZoneTripController::class, 'refresh']);
+        Route::post('zone-trips/{id}/cancel',       [ZoneTripController::class, 'cancel'])->whereNumber('id');
+        Route::get('zone-trips/{id}/path',          [ZoneTripController::class, 'path'])->whereNumber('id');
+    });
 
     // Zone responsibles / contacts. Writes are manager-only; `manager:read` lets a
     // support account read the list (safe methods only - see EnsureManager).
@@ -149,6 +172,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\RefreshSafeeToken::class
         Route::get('idle-thresholds',      [SettingController::class, 'idleThresholds']);
         Route::get('speed-limits',         [SettingController::class, 'speedLimits']);
         Route::get('email-events',         [SettingController::class, 'emailEvents']);
+        Route::get('vehicle-fields',       [VehicleDetailsController::class, 'sources']);
         Route::get('{key}/changelog',      [SettingController::class, 'changelog']);
         // Writes are manager-only. Reads stay open — thresholds are read app-wide
         // (dashboard, fuel, alerts, map) to hydrate client-side status logic.
@@ -156,6 +180,7 @@ Route::middleware(['auth:sanctum', \App\Http\Middleware\RefreshSafeeToken::class
             Route::put('idle-thresholds',  [SettingController::class, 'updateIdleThresholds']);
             Route::put('speed-limits',     [SettingController::class, 'updateSpeedLimits']);
             Route::put('email-events',     [SettingController::class, 'updateEmailEvents']);
+            Route::put('vehicle-fields',   [VehicleDetailsController::class, 'updateSources']);
             Route::put('{key}',            [SettingController::class, 'update']);
         });
     });

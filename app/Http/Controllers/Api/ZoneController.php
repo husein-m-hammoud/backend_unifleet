@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Activity;
 use App\Models\Site;
 use App\Models\Vehicle;
 use App\Models\VehicleZoneChangelog;
@@ -216,6 +217,7 @@ class ZoneController extends Controller
         $vehicle->zones()->sync($data['zone_ids']);
         $new = $vehicle->zones()->orderBy('name')->pluck('zones.name')->all();
         $this->logZoneChange($vehicle, $old, $new, 'manual', $request);
+        Activity::releaseVehicleIfZoneDropped($vehicle->id, $data['zone_ids']);
 
         return $this->vehicleZones($request, $id);
     }
@@ -235,6 +237,7 @@ class ZoneController extends Controller
                 'old_zones'  => $l->old_zones ?? [],
                 'new_zones'  => $l->new_zones ?? [],
                 'source'     => $l->source,
+                'activity_name' => $l->activity_name,
                 'changed_by' => $l->user?->name ?? 'System',
                 'changed_at' => $l->changed_at,
             ]);
@@ -245,22 +248,7 @@ class ZoneController extends Controller
     /** Record a vehicle→zone assignment change (skips no-op changes). */
     private function logZoneChange(Vehicle $vehicle, array $old, array $new, string $source, Request $request): void
     {
-        sort($old);
-        sort($new);
-        if ($old === $new) {
-            return;
-        }
-
-        VehicleZoneChangelog::create([
-            'vehicle_id' => $vehicle->id,
-            'plate_no'   => $vehicle->plate_no,
-            'old_zones'  => $old,
-            'new_zones'  => $new,
-            'source'     => $source,
-            'user_id'    => $request->user()?->id,
-            'ip_address' => $request->ip(),
-            'changed_at' => now(),
-        ]);
+        VehicleZoneChangelog::record($vehicle, $old, $new, $source, $request->user()?->id, $request->ip());
     }
 
     // ── Bulk import (Excel → assignments) ─────────────────────────────────────
@@ -350,6 +338,7 @@ class ZoneController extends Controller
                 $vehicle->zones()->sync($zoneIds);
                 $new = $vehicle->zones()->orderBy('name')->pluck('zones.name')->all();
                 $this->logZoneChange($vehicle, $old, $new, 'import', $request);
+                Activity::releaseVehicleIfZoneDropped($vehicle->id, $zoneIds);
                 $assignedVehicles++;
             }
         }

@@ -11,6 +11,12 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Vehicle extends Model
 {
     protected $fillable = [
+        'door_number',
+        'ownership',
+        'operational_status',
+        'status_note',
+        'operational_status_changed_at',
+        'api_values',
         'provider',
         'dsco_vehicle_id',
         'dsco_uuid',
@@ -43,6 +49,8 @@ class Vehicle extends Model
         'dsco_first_trip_date'    => 'datetime',
         'dsco_last_trip_date'     => 'datetime',
         'device_installation_date'=> 'datetime',
+        'operational_status_changed_at' => 'datetime',
+        'api_values'              => 'array',
     ];
 
     public function currentDriver(): BelongsTo
@@ -51,6 +59,12 @@ class Vehicle extends Model
     }
 
     /** Zones this vehicle is assigned to. Empty = unrestricted (all zones). */
+    /** Breakdown / maintenance: not working, so idle / zone / no-signal alerts are skipped. */
+    public function isOutOfService(): bool
+    {
+        return in_array($this->operational_status, \App\Services\VehicleFieldSources::OUT_OF_SERVICE, true);
+    }
+
     public function zones(): BelongsToMany
     {
         return $this->belongsToMany(Zone::class, 'vehicle_zone');

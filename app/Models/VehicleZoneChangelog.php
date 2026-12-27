@@ -19,6 +19,7 @@ class VehicleZoneChangelog extends Model
         'old_zones',
         'new_zones',
         'source',
+        'activity_name',
         'user_id',
         'ip_address',
         'changed_at',
@@ -33,6 +34,31 @@ class VehicleZoneChangelog extends Model
     public function vehicle(): BelongsTo
     {
         return $this->belongsTo(Vehicle::class);
+    }
+
+    /**
+     * Record a vehicle→zone assignment change (skips no-op changes).
+     * `$source`: manual | import | activity | system.
+     */
+    public static function record(Vehicle $vehicle, array $old, array $new, string $source, ?int $userId = null, ?string $ip = null, ?string $activityName = null): void
+    {
+        sort($old);
+        sort($new);
+        if ($old === $new) {
+            return;
+        }
+
+        static::create([
+            'vehicle_id' => $vehicle->id,
+            'plate_no'   => $vehicle->plate_no,
+            'old_zones'  => $old,
+            'new_zones'  => $new,
+            'source'     => $source,
+            'activity_name' => $activityName,
+            'user_id'    => $userId,
+            'ip_address' => $ip,
+            'changed_at' => now(),
+        ]);
     }
 
     public function user(): BelongsTo

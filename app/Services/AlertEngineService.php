@@ -185,6 +185,14 @@ class AlertEngineService
             }
 
             $this->checkOverSpeed($pos, $vehicle);
+
+            // Breakdown / maintenance (Vehicles → Details): the vehicle is not
+            // working, so idling or sitting in a workshop zone is expected — no
+            // geofence / unauthorized-zone / idle alerts. Over-speed still runs:
+            // a "broken-down" vehicle doing 100 km/h is worth knowing about.
+            if ($vehicle->isOutOfService()) {
+                continue;
+            }
             $this->checkGeofenceExit($pos, $vehicle);
             $this->checkIdle($pos, $vehicle);
         }
@@ -484,8 +492,9 @@ class AlertEngineService
         $presences = ZonePresence::whereNull('alerted_at')->get();
 
         foreach ($presences as $presence) {
-            // A zone flagged open-to-all since the visit began — drop it.
-            if (in_array($presence->zone_id, $this->openZoneIds, true)) {
+            // A zone flagged open-to-all since the visit began, or a vehicle put
+            // in breakdown / maintenance since — drop it.
+            if (in_array($presence->zone_id, $this->openZoneIds, true) || $presence->vehicle?->isOutOfService()) {
                 $presence->delete();
                 continue;
             }
@@ -706,6 +715,12 @@ class AlertEngineService
         foreach ($positions as $pos) {
             $vehicle = Vehicle::find($pos->vehicle_id);
             if (! $vehicle) {
+                continue;
+            }
+
+            // A vehicle in breakdown / maintenance often has its tracker off on
+            // purpose — don't open a No-signal alert for it.
+            if ($vehicle->isOutOfService()) {
                 continue;
             }
 

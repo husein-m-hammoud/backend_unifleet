@@ -1,0 +1,2010 @@
+{
+ "source": "Unimac IT asset list (Asset Data sheet, \"Utilization and diffrence With Location 16-12.xlsx\", received 2026-12-19)",
+ "rows": [
+  {
+   "plate": "9903 SAA",
+   "door_number": "ASR-1467",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ASR-1484",
+   "door_number": "ASR-1484",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ASR-1485",
+   "door_number": "ASR-1485",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8798 NAA",
+   "door_number": "ASR-1868",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8766 NAA",
+   "door_number": "ASR-1871",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8797 NAA",
+   "door_number": "ASR-1876",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9785 SAA",
+   "door_number": "ATR-1462",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9789 SAA",
+   "door_number": "ATR-1463",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9795 SAA",
+   "door_number": "ATR-1464",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9790 SAA",
+   "door_number": "ATR-1465",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6867 RXA",
+   "door_number": "BTRC-1707",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6297 EXA",
+   "door_number": "DTA-103",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6948 EXA",
+   "door_number": "DTA-104",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4465 BAA",
+   "door_number": "DTA-107",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1817 NXA",
+   "door_number": "DTA-108",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1818 NXA",
+   "door_number": "DTA-109",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8006 VSA",
+   "door_number": "DTA-1715",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8004 VSA",
+   "door_number": "DTA-1716",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8013 VSA",
+   "door_number": "DTA-1717",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8001 VSA",
+   "door_number": "DTA-1719",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8015 VSA",
+   "door_number": "DTA-1720",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8007 VSA",
+   "door_number": "DTA-1721",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8439 VSA",
+   "door_number": "DTA-1722",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8012 VSA",
+   "door_number": "DTA-1723",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8002 VSA",
+   "door_number": "DTA-1724",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8010 VSA",
+   "door_number": "DTA-1725",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8440 VSA",
+   "door_number": "DTA-1726",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8437 VSA",
+   "door_number": "DTA-1727",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8003 VSA",
+   "door_number": "DTA-1728",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8005 VSA",
+   "door_number": "DTA-1729",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8011 VSA",
+   "door_number": "DTA-1730",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8009 VSA",
+   "door_number": "DTA-1731",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8018 VSA",
+   "door_number": "DTA-1732",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8438 VSA",
+   "door_number": "DTA-1733",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8014 VSA",
+   "door_number": "DTA-1734",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6949 EXA",
+   "door_number": "DTA-215",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7867 VAA",
+   "door_number": "ERSD-1901",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7891 VAA",
+   "door_number": "ERSD-1903",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-248",
+   "door_number": "ERSD-248",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-413",
+   "door_number": "ERSD-413",
+   "ownership": "owned"
+  },
+  {
+   "plate": "GR-1061",
+   "door_number": "GR-1061",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3819 LSB",
+   "door_number": "MLT-1487",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5090 BTA",
+   "door_number": "MLT-1713",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3264 SXA",
+   "door_number": "TH-1116",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2471 XXA",
+   "door_number": "TH-1117",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3194 SXA",
+   "door_number": "TH-1119",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2460 XXA",
+   "door_number": "TH-1120",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2458 XXA",
+   "door_number": "TH-1122",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3830 SXA",
+   "door_number": "TH-1123",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3195 SXA",
+   "door_number": "TH-1124",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3196 SXA",
+   "door_number": "TH-1125",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3954 SXA",
+   "door_number": "TH-1127",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3191 SXA",
+   "door_number": "TH-1128",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3801 SXA",
+   "door_number": "TH-1129",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3281 SXA",
+   "door_number": "TH-1130",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3952 SXA",
+   "door_number": "TH-1131",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3193 SXA",
+   "door_number": "TH-1133",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3802 SXA",
+   "door_number": "TH-1135",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5032 DAB",
+   "door_number": "TH-1138",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3192 SXA",
+   "door_number": "TH-1140",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3881 XXA",
+   "door_number": "TH-174",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3265 SXA",
+   "door_number": "TH-950",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2459 XXA",
+   "door_number": "TH-951",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2457 XXA",
+   "door_number": "TH-956",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6273 BTA",
+   "door_number": "TH-957",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2462 XXA",
+   "door_number": "TH-959",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1622",
+   "door_number": "TL-1622",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1640",
+   "door_number": "TL-1640",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1666",
+   "door_number": "TL-1666",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1687",
+   "door_number": "TL-1687",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1688",
+   "door_number": "TL-1688",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1689",
+   "door_number": "TL-1689",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1704",
+   "door_number": "TL-1704",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1827",
+   "door_number": "TL-1827",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1828",
+   "door_number": "TL-1828",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1838",
+   "door_number": "TL-1838",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1828 TDA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "4384 ZEB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6174 EXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6260 LBA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6280 ZDA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6432 EZA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6782 DAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9189 ARA",
+   "door_number": "out",
+   "ownership": "rental"
+  },
+  {
+   "plate": "9403 EAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9782 VGA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN #3456",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#01102",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1823 TDA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1279 ZXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1821 TDA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1895 RXB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1966 ESA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "2644 NUA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "4431 DEB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "4472 SXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "5923 SXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "5969 ZSA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7276 JRA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7547 KJA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7846 VAB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8074 UXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8148 UEB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8268 XEA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8286 GSA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8594 KAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8904 SXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9689 JXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9744 KSA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#0105/1076 LJA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#01100",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#02475",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#02708",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#0273",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#0464",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#05042",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#05967",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#07003",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#08758",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#08954",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#20798",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#21077",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#21121",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#32554",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#81027",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#U06941",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1295 JVA",
+   "door_number": "WT-1142",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1312 HAB",
+   "door_number": "LT-1305",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1314 HAB",
+   "door_number": "LT-1306",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1315 HAB",
+   "door_number": "LT-1304",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1424 GRJ",
+   "door_number": "LT-979",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1882 XXA",
+   "door_number": "TH-952",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2303 JAA",
+   "door_number": "EXC-1051",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2304 JAA",
+   "door_number": "EXC-1052",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2351 GZJ",
+   "door_number": "LT-1302",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2353 GZJ",
+   "door_number": "LT-1301",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2470 XXA",
+   "door_number": "TH-171",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2709 AZA",
+   "door_number": "DTC-962",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2710 AZA",
+   "door_number": "DTC-969",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2721 AZA",
+   "door_number": "DTC-960",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2726 AZA",
+   "door_number": "DTC-967",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2822 BTA",
+   "door_number": "LT-39",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3023 SSJ",
+   "door_number": "LT-987",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3120 DZR",
+   "door_number": "LT-1682",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3362 XXA",
+   "door_number": "TH-173",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3576 ARA",
+   "door_number": "BHC-933",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3782 JNA",
+   "door_number": "LT-975",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3803 SXA",
+   "door_number": "TH-1132",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3953 SXA",
+   "door_number": "TH-1121",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3992 JVA",
+   "door_number": "LT-72",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4295 ELA",
+   "door_number": "BS-99",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4315 LHB",
+   "door_number": "LT-977",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4388 GKA",
+   "door_number": "ST-203",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4938 HBB",
+   "door_number": "LT-1308",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4939 HBB",
+   "door_number": "LT-1309",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5095 BUA",
+   "door_number": "LT-888",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5297 DAB",
+   "door_number": "TH-1126",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5301 HGD",
+   "door_number": "LT-1327",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5302 HGD",
+   "door_number": "LT-1328",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5303 HGD",
+   "door_number": "LT-1329",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5927 KZB",
+   "door_number": "LT-787",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5928 KZB",
+   "door_number": "LT-785",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6043 RDB",
+   "door_number": "BS-1631",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6128 KVA",
+   "door_number": "LT-69",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6132 KVA",
+   "door_number": "LT-78",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6274 BTA",
+   "door_number": "TH-953",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6275 DUA",
+   "door_number": "LT-885",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6380 LNA",
+   "door_number": "LT-36",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6483 SRA",
+   "door_number": "LT-42",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6865 EXA",
+   "door_number": "TH-172",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6866 RXA",
+   "door_number": "BTRC-1706",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7022 RUB",
+   "door_number": "LT-970",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7024 RUB",
+   "door_number": "LT-972",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7025 RUB",
+   "door_number": "LT-973",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7190 JXA",
+   "door_number": "LT-24",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7244 XJA",
+   "door_number": "LT-790",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7295 LKA",
+   "door_number": "LT-782",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7368 UXB",
+   "door_number": "BTRC-1460",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7616 BBA",
+   "door_number": "BS-130",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7762 ZED",
+   "door_number": "LT-1325",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7763 ZED",
+   "door_number": "LT-1324",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7764 ZED",
+   "door_number": "LT-1321",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7768 ZED",
+   "door_number": "LT-1322",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7809 LKA",
+   "door_number": "LT-780",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7959 EBJ",
+   "door_number": "LT-978",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8046 TEB",
+   "door_number": "LT-1683",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8047 TEB",
+   "door_number": "LT-1684",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8385 RAA",
+   "door_number": "BHC-1070",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8436 VSA",
+   "door_number": "DTA-1718",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8615 SED",
+   "door_number": "LT-1315",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8618 SED",
+   "door_number": "LT-1317",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8620 SED",
+   "door_number": "LT-1312",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8621 SED",
+   "door_number": "LT-1316",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9053 NSA",
+   "door_number": "TH-122",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9347 JRA",
+   "door_number": "BS-191",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9386 ANA",
+   "door_number": "LT-976",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9542 BKA",
+   "door_number": "ST-153",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9601 BKA",
+   "door_number": "LT-19",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9712 BKA",
+   "door_number": "ST-154",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9767 SAA",
+   "door_number": "AP-1475",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9787 SAA",
+   "door_number": "AP-1477",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9798 SAA",
+   "door_number": "SKD-928",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9909 SAA",
+   "door_number": "WL-1056",
+   "ownership": "owned"
+  },
+  {
+   "plate": "AP-392",
+   "door_number": "AP-392",
+   "ownership": "owned"
+  },
+  {
+   "plate": "AP-395",
+   "door_number": "AP-395",
+   "ownership": "owned"
+  },
+  {
+   "plate": "BHC-984",
+   "door_number": "BHC-984",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9914 SSA",
+   "door_number": "BHC-985",
+   "ownership": "owned"
+  },
+  {
+   "plate": "Excavator RAA 4087",
+   "door_number": "Excavator RAA 4087",
+   "ownership": "rental"
+  },
+  {
+   "plate": "GR-352",
+   "door_number": "GR-352",
+   "ownership": "owned"
+  },
+  {
+   "plate": "GR-353",
+   "door_number": "9957 SAA",
+   "ownership": "owned"
+  },
+  {
+   "plate": "GR-357",
+   "door_number": "GR-357",
+   "ownership": "owned"
+  },
+  {
+   "plate": "MB-1489",
+   "door_number": "MB-1489",
+   "ownership": "owned"
+  },
+  {
+   "plate": "MB-1708",
+   "door_number": "MB-1708",
+   "ownership": "owned"
+  },
+  {
+   "plate": "SKD-1066",
+   "door_number": "SKD-1066",
+   "ownership": "owned"
+  },
+  {
+   "plate": "SKD-498",
+   "door_number": "9937 KAA",
+   "ownership": "owned"
+  },
+  {
+   "plate": "SKD-503",
+   "door_number": "SKD-503",
+   "ownership": "owned"
+  },
+  {
+   "plate": "SKD-929",
+   "door_number": "SKD-929",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1037",
+   "door_number": "TL-1037",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1039",
+   "door_number": "TL-1039",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1615",
+   "door_number": "TL-1615",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1616",
+   "door_number": "TL-1616",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1618",
+   "door_number": "TL-1618",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1620",
+   "door_number": "TL-1620",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1623",
+   "door_number": "TL-1623",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1624",
+   "door_number": "TL-1624",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1641",
+   "door_number": "TL-1641",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1642",
+   "door_number": "TL-1642",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1646",
+   "door_number": "TL-1646",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1647",
+   "door_number": "TL-1647",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1649",
+   "door_number": "TL-1649",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1663",
+   "door_number": "TL-1663",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1664",
+   "door_number": "TL-1664",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1668",
+   "door_number": "TL-1668",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1677",
+   "door_number": "TL-1677",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1678",
+   "door_number": "TL-1678",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1685",
+   "door_number": "TL-1685",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1696",
+   "door_number": "TL-1696",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1700",
+   "door_number": "TL-1700",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1810",
+   "door_number": "TL-1810",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1811",
+   "door_number": "TL-1811",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1816",
+   "door_number": "TL-1816",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1817",
+   "door_number": "TL-1817",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1818",
+   "door_number": "TL-1818",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1830",
+   "door_number": "TL-1830",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1831",
+   "door_number": "TL-1831",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1832",
+   "door_number": "TL-1832",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1835",
+   "door_number": "TL-1835",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1836",
+   "door_number": "TL-1836",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1837",
+   "door_number": "TL-1837",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1841",
+   "door_number": "TL-1841",
+   "ownership": "owned"
+  },
+  {
+   "plate": "Tower Light - ETL-27",
+   "door_number": "ETL-27",
+   "ownership": "owned"
+  },
+  {
+   "plate": "WL-946",
+   "door_number": "WL-946",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9147 JKA",
+   "door_number": "SWT-654",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8057 GLA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "5109-HXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6894 LAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "5756 SAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "5401 RAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "ERSD-249",
+   "door_number": "ERSD-249",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3085 DXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "4345 GKA",
+   "door_number": "MLT-204",
+   "ownership": "owned"
+  },
+  {
+   "plate": "1135 JAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "2616 ATA",
+   "door_number": "LT-33",
+   "ownership": "owned"
+  },
+  {
+   "plate": "783 GJV",
+   "door_number": "LT-59",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2332 ZBA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#16907",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "ASR-1466",
+   "door_number": "ASR-1466",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8378 NSA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7765 ZED",
+   "door_number": "LT-1323",
+   "ownership": "owned"
+  },
+  {
+   "plate": "Vin#06070",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "10636",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "SKD-1456",
+   "door_number": "SKD-1456",
+   "ownership": "owned"
+  },
+  {
+   "plate": "Vin#02491",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6375 HUA",
+   "door_number": "ST-208",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2676 KBB",
+   "door_number": "BTRC-240",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-251",
+   "door_number": "ERSD-251",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2301 JAA",
+   "door_number": "EXC-1053",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7332 VAB",
+   "door_number": "BS-193",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-457",
+   "door_number": "ERSD-457",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1813",
+   "door_number": "TL-1813",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8091 TGA",
+   "door_number": "ST-243",
+   "ownership": "owned"
+  },
+  {
+   "plate": "5096 BUA",
+   "door_number": "LT-889",
+   "ownership": "owned"
+  },
+  {
+   "plate": "BHC-467",
+   "door_number": "BHC-467",
+   "ownership": "owned"
+  },
+  {
+   "plate": "MB-1493",
+   "door_number": "MB-1493",
+   "ownership": "owned"
+  },
+  {
+   "plate": "3859 HDA",
+   "door_number": "ST-192",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6452 SDB",
+   "door_number": "WT-1862",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4867",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "3483 HXB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN# 51366",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#00613",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1081045",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin # 93274",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin # 93272",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8712 KAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "451354",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "2851-ESA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#11141",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7419 JAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "E002477",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9111 JAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7091UEB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1417 LAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9922 TAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#00560",
+   "door_number": "out",
+   "ownership": "rental"
+  },
+  {
+   "plate": "4938 TXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7338 VAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8058 ZXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7990 NXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "3647-KXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#15929",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "2640-ESA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8925-BHA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin# 1024",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7575",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "3431-KJB",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8479 DJA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "1262-NTA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8914 BHA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "3201",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "TL-1613",
+   "door_number": "TL-1613",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1619",
+   "door_number": "TL-1619",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1680",
+   "door_number": "TL-1680",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1690",
+   "door_number": "TL-1690",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1705",
+   "door_number": "TL-1705",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1814",
+   "door_number": "TL-1814",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1703",
+   "door_number": "TL-1703",
+   "ownership": "owned"
+  },
+  {
+   "plate": "VIN# 1930",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#00278",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN # 65066",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "vin#12774",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#20677",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#64985 -(TH-85)",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#U2249",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7157 ATA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6181 LAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6933-SXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "TL-1826",
+   "door_number": "TL-1826",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-1902",
+   "door_number": "ERSD-1902",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-1904",
+   "door_number": "ERSD-1904",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6038-BSA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "2705 AZA",
+   "door_number": "DTC-963",
+   "ownership": "owned"
+  },
+  {
+   "plate": "BLD-450",
+   "door_number": "BLD-450",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2707 AZA",
+   "door_number": "DTC-965",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ST-197",
+   "door_number": "ST-197",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1645",
+   "door_number": "TL-1645",
+   "ownership": "owned"
+  },
+  {
+   "plate": "WL-519",
+   "door_number": "WL-519",
+   "ownership": "owned"
+  },
+  {
+   "plate": "EXC-1929",
+   "door_number": "EXC-1929",
+   "ownership": "owned"
+  },
+  {
+   "plate": "2704 AZA",
+   "door_number": "DTC-964",
+   "ownership": "owned"
+  },
+  {
+   "plate": "EXC-994",
+   "door_number": "EXC-994",
+   "ownership": "owned"
+  },
+  {
+   "plate": "EXC-993",
+   "door_number": "EXC-993",
+   "ownership": "owned"
+  },
+  {
+   "plate": "EXC-991",
+   "door_number": "EXC-991",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9793 SAA",
+   "door_number": "ASR-1468",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ASR-1063",
+   "door_number": "ASR-1063",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ASR-981",
+   "door_number": "ASR-981",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8795 NAA",
+   "door_number": "ASR-1880",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1697",
+   "door_number": "TL-1697",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1686",
+   "door_number": "TL-1686",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1033",
+   "door_number": "TL-1033",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1681",
+   "door_number": "TL-1681",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1819",
+   "door_number": "TL-1819",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1621",
+   "door_number": "TL-1621",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1694",
+   "door_number": "TL-1694",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TH-135",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#42143 (TH-61)",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "TL-1644",
+   "door_number": "TL-1644",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1648",
+   "door_number": "TL-1648",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8913 KAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "TL-1612",
+   "door_number": "TL-1612",
+   "ownership": "owned"
+  },
+  {
+   "plate": "4057 LHA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "3084 KAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "5436 KAA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8796 NAA",
+   "door_number": "ASR-1877",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8767 NAA",
+   "door_number": "ASR-1874",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8801 NAA",
+   "door_number": "ASR-1873",
+   "ownership": "owned"
+  },
+  {
+   "plate": "VGDB00021",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "Vin#1224",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "TL-1829",
+   "door_number": "TL-1829",
+   "ownership": "owned"
+  },
+  {
+   "plate": "7518",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "7666",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8623",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6015-TUA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "2026 BSA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "8910 EZB",
+   "door_number": "LT-01",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9713 BKA",
+   "door_number": "LT-18",
+   "ownership": "owned"
+  },
+  {
+   "plate": "9907 SAA",
+   "door_number": "ASR-1454",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ASR-585",
+   "door_number": "ASR-585",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ERSD-1069",
+   "door_number": "ERSD-1069",
+   "ownership": "owned"
+  },
+  {
+   "plate": "GR-343",
+   "door_number": "GR-343",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1695",
+   "door_number": "TL-1695",
+   "ownership": "owned"
+  },
+  {
+   "plate": "8212 GXA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "9958 SAA",
+   "door_number": "ERSD-250",
+   "ownership": "owned"
+  },
+  {
+   "plate": "ASR-443",
+   "door_number": "ASR-443",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1617",
+   "door_number": "TL-1617",
+   "ownership": "owned"
+  },
+  {
+   "plate": "TL-1698",
+   "door_number": "TL-1698",
+   "ownership": "owned"
+  },
+  {
+   "plate": "VIN #02498",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN #C01080",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#43593",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "VIN#54667",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6328 NVA",
+   "door_number": "TH-1118",
+   "ownership": "owned"
+  },
+  {
+   "plate": "6491 ASA",
+   "door_number": null,
+   "ownership": "rental"
+  },
+  {
+   "plate": "6589 RRA",
+   "door_number": null,
+   "ownership": "rental"
+  }
+ ]
+}
