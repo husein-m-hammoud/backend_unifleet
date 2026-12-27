@@ -47,6 +47,13 @@ class SettingController extends Controller
 
         $newRaw = $request->input('value');
 
+        // Key-level validation
+        if ($key === 'activity_day_end') {
+            $request->validate(['value' => ['regex:/^([01]?\d|2[0-3]):[0-5]\d$/']], [
+                'value.regex' => 'Use a 24-hour time like 18:00.',
+            ]);
+        }
+
         // Type-level validation
         match ($setting->type) {
             'integer' => $request->validate(['value' => 'integer']),

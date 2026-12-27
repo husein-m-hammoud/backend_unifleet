@@ -51,6 +51,11 @@ Schedule::call(function () {
 // Sep 2026).
 Schedule::command('safee:health')->hourly();
 
+// End-of-day "did not arrive at activity" alerts. Cheap no-op until the
+// configurable day end (`activity_day_end`, Riyadh) has passed; then it checks
+// once and records the day, so this cadence only bounds the delay (≤ 5 min).
+Schedule::command('activities:check-attendance')->everyFiveMinutes()->withoutOverlapping();
+
 // Keep provider_api_failures bounded (30-day retention).
 // Expiring tokens (config/sanctum.php) leaves the dead rows behind; drop the
 // ones that have been expired for over a day so personal_access_tokens does not

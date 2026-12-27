@@ -36,6 +36,14 @@ class SettingsSeeder extends Seeder
                 'group'       => 'alerts',
             ],
             [
+                'key'         => 'activity_day_end',
+                'value'       => '18:00',
+                'type'        => 'string',
+                'label'       => 'Activity Day Ends At',
+                'description' => 'Time (HH:MM, Riyadh) the work day ends. At this time every vehicle on an activity that did not enter its activity zone today gets a "Did not arrive at activity" alert.',
+                'group'       => 'alerts',
+            ],
+            [
                 'key'         => 'no_signal_threshold_hours',
                 'value'       => '24',
                 'type'        => 'integer',
